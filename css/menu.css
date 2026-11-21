@@ -83,3 +83,25 @@
 .cr-hot:active { background: rgba(20, 0, 40, .3); }
 #btnStart { animation: startGlow 2.2s ease-in-out infinite; }
 @keyframes startGlow { 0%, 100% { box-shadow: 0 0 0 rgba(255, 216, 74, 0); } 50% { box-shadow: 0 0 22px rgba(255, 216, 74, .55); } }
+
+/* ---------- the update pop-up (js/updater.js): the game's framed pop-up, over the title screen ---------- */
+#updWrap { position: absolute; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(8, 4, 14, .6); }
+#updBox { position: relative; width: 965px; height: 744px; transform: scale(.86); background: url('../assets/img/ui/modal-frame.webp') 0 0 / 100% 100% no-repeat;
+  font-family: 'Fredoka', sans-serif; color: #e8dcf5; text-align: center; }
+#updBox .upd-title { position: absolute; left: 262px; width: 441px; top: 27px; height: 54px; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 36px; color: #ffd84a; white-space: nowrap; text-shadow: 0 3px 0 #2a1240, 2px 0 0 #2a1240, -2px 0 0 #2a1240, 0 -2px 0 #2a1240; }
+#updBox .upd-pip { position: absolute; left: 150px; top: 150px; width: 210px; filter: drop-shadow(0 6px 0 rgba(10, 4, 20, .5)); animation: updBob 2.4s ease-in-out infinite; }
+@keyframes updBob { 50% { transform: translateY(-10px) rotate(-3deg); } }
+#updBox .upd-body { position: absolute; left: 380px; top: 130px; width: 450px; height: 500px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+#updBox .upd-sub { font-size: 24px; line-height: 1.35; }
+#updBox .upd-sub b { color: #ffd84a; }
+#updBox .upd-news { font-size: 21px; line-height: 1.35; text-align: left; color: #3a2408; padding: 22px 26px; background: url('../assets/img/ui/pz-scroll.webp') 0 0 / 100% 100% no-repeat; }
+#updBox .upd-news b { color: #6a3aa8; }
+#updBox .upd-bar { height: 22px; border-radius: 11px; background: rgba(20, 10, 40, .6); border: 3px solid #f2c94c; overflow: hidden; }
+#updBox .upd-bar i { display: block; height: 100%; width: 2%; background: linear-gradient(90deg, #f2c94c, #ffe9a0); border-radius: 8px; transition: width .3s; }
+#updBox .upd-funny { min-height: 64px; font-size: 25px; font-weight: 600; color: #fff; text-shadow: 0 2px 0 #2a1240; }
+#updBox .upd-funny.in { animation: updIn .4s ease-out; }
+@keyframes updIn { from { opacity: 0; transform: translateY(8px); } }
+#updBox .upd-btns { display: flex; justify-content: center; gap: 14px; }
+#updBox .upd-btns:empty { display: none; }
+#updBox .hidden { display: none; }

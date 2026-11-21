@@ -1,4 +1,4 @@
-# Cursed Castle — web version (2.30.0)
+# Cursed Castle — web version (2.31.0)
 
 The same game as the Android APK, as a plain HTML/CSS/JS project. No build step, no dependencies.
 

@@ -1,7 +1,7 @@
 /* APP — Boot, screen scaling, screens, main render loop, small effects system. Loaded last. */
 (function () {
   const ui = G.ui;
-  G.VERSION = '2.30.0';
+  G.VERSION = '2.31.0';
   ui.$('ver').textContent = G.VERSION;
 
   /* ---------- fit 1280x800 design onto any screen ---------- */
@@ -154,10 +154,11 @@
     ui.tap(ui.$('btnPause'), free(() => G.menus.pauseMenu()));
     ui.$('modal').addEventListener('click', (e) => { if (e.target.id === 'modal' && ui.modalCanClose) ui.closeModal(); });
     document.addEventListener('pointerdown', () => G.audio.unlock(), { once: true });
-    ui.$('menuLoading').classList.add('hidden'); document.querySelector('.menu-buttons').classList.remove('hidden');   // ready: show the buttons
     G.setScreen('menu');
     requestAnimationFrame(loop);
     G.warmSprites();
+    await (window.CC_UPDATE || Promise.resolve());     // played from the web: wait until it has checked for a new version (js/updater.js)
+    ui.$('menuLoading').classList.add('hidden'); document.querySelector('.menu-buttons').classList.remove('hidden');   // ready: show the buttons
     window.__ready = true;
   }
   boot();

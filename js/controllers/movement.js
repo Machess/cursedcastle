@@ -198,7 +198,9 @@
     G.anim = { type: 'turn', t0: performance.now(), dur: 190 * Math.abs(k), fa: from, ta: from + k * Math.PI / 2 };
   };
   G.facingSomething = function () {
-    const w = G.world, f = G.facing(), fi = G.idx(f.x, f.y), th = G.thingAt(f.x, f.y) || G.thingOnBlock(G.blockAt(f.x, f.y));
+    const w = G.world, f = G.facing(), fi = G.idx(f.x, f.y);
+    const th = G.thingAt(f.x, f.y) || G.things.find((t) => t.walk && t.kind === 'monster' && !t.hidden && t.x === f.x && t.y === f.y)   // (a friend you can walk past still says hello)
+      || G.thingOnBlock(G.blockAt(f.x, f.y));
     if (th && (th.kind === 'monster' || th.kind === 'npc' || th.kind === 'object' || th.kind === 'gate')) return () => G.interact(th);
     const p = G.portalAt(f.x, f.y); if (p && p.kind === 'ladder') return () => G.usePortal(p);
     if (w.cells[fi] === 2 && w.doorType[fi] !== 'd' && w.doorType[fi] !== 'l' && !G.state.flags[G.doorKey(f.x, f.y)]) return () => G.tryDoor(f.x, f.y);   // still locked

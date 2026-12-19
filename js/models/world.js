@@ -66,6 +66,7 @@
         const freed = !!f['freed_' + t.id], friend = G.SPR['free_' + t.id] && ((G.MONSTER_ART && G.MONSTER_ART[t.id]) || G.MONSTERS[t.id].friendArt);
         t.hidden = freed && !friend;
         const at = G.MONSTERS[t.id].freedAt; if (at) { t.home = t.home || { x: t.x, y: t.y }; const p = freed && friend ? at : t.home; t.x = p.x; t.y = p.y; }
+        t.walk = !!(freed && friend && !at);                 // a freed friend with no spot set aside (the forest's): you can walk past him
         const rp = G.MONSTERS[t.id].roomPose, roomSpr = rp && G.SPR['mon_' + t.id + '_' + rp];   // e.g. asleep in his bed
         t.spr = freed && friend ? G.SPR['free_' + t.id] : (roomSpr || G.SPR['mon_' + t.id]);
         const art = G.MONSTER_ART && G.MONSTER_ART[t.id];

@@ -1,7 +1,7 @@
 /* APP — Boot, screen scaling, screens, main render loop, small effects system. Loaded last. */
 (function () {
   const ui = G.ui;
-  G.VERSION = '2.31.0';
+  G.VERSION = '2.31.1';
   ui.$('ver').textContent = G.VERSION;
 
   /* ---------- fit 1280x800 design onto any screen ---------- */

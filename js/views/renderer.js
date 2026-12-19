@@ -730,6 +730,7 @@
     const list = [];
     for (const t of things) {
       if (!t.spr || t.hidden) continue;
+      if (t.walk && G.state && t.x === G.state.x && t.y === G.state.y) continue;   // someone you are walking past, in your own square
       const sx = t.x + 0.5 + (t.ox || 0) - posX, sy = t.y + 0.5 + (t.oy || 0) - posY;
       const tX = inv * (dirY * sx - dirX * sy);
       const tY = inv * (-plY * sx + plX * sy);
